@@ -20,8 +20,8 @@
     "typescript": "^5.5.0"
   },
   "devDependencies": {
-    "eslint": "^8.57.0",
-    "eslint-config-next": "^14.2.0"
+    "eslint": "^10.17.0",
+    "eslint-config-next": "^16.5.3"
   },
   "overrides": {
     "glob": "^10.4.6"
