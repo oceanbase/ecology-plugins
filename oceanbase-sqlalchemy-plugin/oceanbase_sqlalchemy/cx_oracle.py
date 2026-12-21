@@ -14,6 +14,7 @@ from sqlalchemy.dialects.oracle.cx_oracle import (
     OracleDialect_cx_oracle,
 )
 from sqlalchemy.engine import reflection
+from sqlalchemy.sql import visitors
 
 SA_VERSION = sqlalchemy.__version__
 SA_20_PLUS = SA_VERSION.startswith("2.")
@@ -37,6 +38,57 @@ class OceanBaseCompiler_cx_oracle(OracleCompiler_cx_oracle):
     Preserve Oracle's Unicode quoting and parameter-key mapping for drivers
     that require quoted non-ASCII bind names.
     """
+
+    def __init__(self, *args, **kwargs):
+        self._unicode_expanding_names = {}
+        super().__init__(*args, **kwargs)
+
+    def _truncate_bindparam(self, bindparam):
+        """Assign a driver-safe name before SQLAlchemy generates list elements."""
+        name = super()._truncate_bindparam(bindparam)
+        if not bindparam.expanding or name.isascii():
+            return name
+
+        names = self._unicode_expanding_names
+        if not names:
+            self._unicode_expanding_prefix = self._get_unicode_expanding_prefix()
+        if name not in names:
+            names[name] = f"{self._unicode_expanding_prefix}{len(names) + 1}"
+        self.bind_names[bindparam] = names[name]
+        return names[name]
+
+    def _get_unicode_expanding_prefix(self):
+        """Reserve a prefix for both list names and their numbered children."""
+        keys = {
+            element._orig_key.lower()
+            for element in visitors.iterate(self.statement, {})
+            if element.__visit_name__ == "bindparam"
+        }
+        table = getattr(self.statement, "table", None)
+        if table is not None:
+            keys.update(column.key.lower() for column in table.columns)
+        translations = str.maketrans(dict(getattr(self, "_bind_translate_chars", {})))
+        keys.update(
+            key.translate(translations).replace(" ", "_").lower() for key in tuple(keys)
+        )
+        index = 0
+        prefix = "ob_list0_"
+        while any(key.startswith(prefix) for key in keys):
+            index += 1
+            prefix = f"ob_list{index}_"
+        return prefix
+
+    def visit_bindparam(self, bindparam, **kw):
+        """SQLAlchemy 1.3 expands every key in `binds`, including aliases."""
+        rendered = super().visit_bindparam(bindparam, **kw)
+        if (
+            not hasattr(self, "post_compile_params")
+            and bindparam.expanding
+            and not bindparam.key.isascii()
+            and self.binds.get(bindparam.key) is bindparam
+        ):
+            self.binds.pop(bindparam.key)
+        return rendered
 
     def bindparam_string(self, name, **kw):
         """
