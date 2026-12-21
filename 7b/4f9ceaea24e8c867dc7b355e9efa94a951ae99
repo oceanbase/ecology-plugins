@@ -1,0 +1,44 @@
+oceanbase-sqlalchemy-plugin/test/test_bind_parameters.py
+  s_44345aac9dbf04::t_bb4cfbf71b6772 176,189
+  s_44345aac9dbf04::t_00583cafcaac6d 193-194,196,206,219-220,223-224,226,230-232
+  s_44345aac9dbf04::t_3b94ee55736c74 4,161-175,177-188,190-192,195,197-205,207-218,221-222,225,229,250-253
+  s_44345aac9dbf04::t_e496121d4cf22a 227-228,233-249,254-256
+  s_44345aac9dbf04::t_bf8b8ebcb7133e 257-258,291-318
+  s_44345aac9dbf04::t_c589a6382cd93e 259,261,276-277,279-290
+  s_44345aac9dbf04::t_931ccafdc19aaa 260,262-275,278
+oceanbase-sqlalchemy-plugin/oceanbase_sqlalchemy/cx_oracle.py
+  s_44345aac9dbf04::t_901c45f9bf2744 17,46,48,51,60,62-69,74-81,83,91
+  s_44345aac9dbf04::t_00583cafcaac6d 47,49-50,52,55-59,61,82,84-90
+  s_44345aac9dbf04::t_c589a6382cd93e 42-45,53-54
+  s_44345aac9dbf04::t_24ce55e061b1f1 70-73
+  s_44345aac9dbf04::t_1a5b3b1101339f 92
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "7b4f9ceaea24e8c867dc7b355e9efa94a951ae99",
+  "prompts": {},
+  "sessions": {
+    "s_44345aac9dbf04": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e823-8844-7c43-8af7-af649e93a418",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "xxsc0529 <xxsc0529@163.com>"
+    }
+  },
+  "trace_turns": {
+    "t_00583cafcaac6d": 16,
+    "t_100bfad5dc81e1": 16,
+    "t_24ce55e061b1f1": 17,
+    "t_3b94ee55736c74": 16,
+    "t_8844922e12e237": 16,
+    "t_901c45f9bf2744": 16,
+    "t_931ccafdc19aaa": 17,
+    "t_bb4cfbf71b6772": 17,
+    "t_bf8b8ebcb7133e": 16,
+    "t_c589a6382cd93e": 16,
+    "t_e496121d4cf22a": 16
+  }
+}
